@@ -93,7 +93,7 @@ body.cover #frame {
   top: 66%;
   transform: translate(-50%, -50%);
   padding: 0.12em 0.6em;
-  background: #111;
+  background: rgba(17, 17, 17, 0.5); /* 黒い帯。最後の数字が濃さ(0=透明〜1=真っ黒) */
   color: var(--bg);
   border-radius: 999px;
   font-family: "Helvetica Neue", "Hiragino Sans", sans-serif;
