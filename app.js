@@ -38,6 +38,7 @@ async function start() {
   document.querySelector('meta[name="theme-color"]').content = config.background || '#ffe806';
   if (config.fit === 'cover') document.body.classList.add('cover');
   els.hint.textContent = config.hint || '';
+  if (config.hintY != null) els.hint.style.top = config.hintY + '%';
 
   // 使う動画を全部メモリに読み込んでおく(切り替えが速く、ネットが切れても止まらない)
   const files = new Set([config.idle]);

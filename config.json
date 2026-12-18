@@ -1,7 +1,8 @@
 {
   "background": "#ffe806",
   "fit": "contain",
-  "hint": "タッチしてみて",
+  "hint": "TOUCH!",
+  "hintY": 66,
   "fadeSeconds": 0.3,
 
   "idle": "videos/idle.mp4",
