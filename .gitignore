@@ -1,0 +1,4 @@
+.DS_Store
+__pycache__/
+# 元の一枚絵はアイコン作り用。公開しない
+videos/still.png

@@ -1,0 +1,34 @@
+{
+  "background": "#ffe806",
+  "fit": "contain",
+  "hint": "タッチしてみて",
+  "fadeSeconds": 0.3,
+
+  "idle": "videos/idle.mp4",
+
+  "steps": ["wave"],
+  "resetAfterSeconds": 30,
+
+  "rare": {
+    "chance": 0,
+    "reactions": []
+  },
+
+  "reactions": {
+    "wave": {
+      "video": "videos/wave.mp4",
+      "lines": [
+        { "text": "ん？ どうした", "start": 4.3, "end": 7.8 }
+      ]
+    }
+  },
+
+  "promo": {
+    "enabled": false,
+    "everyNthReaction": 1,
+    "seconds": 6,
+    "copy": "隠しごと、バレてないと思ってるのは彼だけ。",
+    "title": "作品名(仮)",
+    "info": ["頒布価格 ○○円", "スペース ○○"]
+  }
+}
