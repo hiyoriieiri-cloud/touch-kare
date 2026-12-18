@@ -93,25 +93,25 @@ body.cover #frame {
   top: 66%;
   transform: translate(-50%, -50%);
   padding: 0.12em 0.6em;
-  background: rgba(17, 17, 17, 0.5); /* 黒い帯。最後の数字が濃さ(0=透明〜1=真っ黒) */
+  background: rgba(17, 17, 17, 0.3); /* 黒い帯。最後の数字が濃さ(0=透明〜1=真っ黒) */
   color: var(--bg);
   border-radius: 999px;
   font-family: "Helvetica Neue", "Hiragino Sans", sans-serif;
-  font-size: 13cqw;
-  font-weight: 900;
+  font-size: 8cqw;
+  font-weight: 800;
   font-style: italic;
   letter-spacing: 0.04em;
   white-space: nowrap;
   pointer-events: none;
-  animation: heartbeat 2.4s ease-in-out infinite;
+  animation: heartbeat 3s ease-in-out infinite;
 }
 /* 鼓動みたいに「ドクン、ドクン……」と2回ふくらんで、少し休む */
 @keyframes heartbeat {
-  0%       { opacity: 0.35; transform: translate(-50%, -50%) scale(0.96); }
-  12%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.08); }
-  24%      { opacity: 0.6;  transform: translate(-50%, -50%) scale(0.99); }
-  36%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.06); }
-  60%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.96); }
+  0%       { opacity: 0.25; transform: translate(-50%, -50%) scale(1); }
+  12%      { opacity: 0.7;  transform: translate(-50%, -50%) scale(1.03); }
+  24%      { opacity: 0.4;  transform: translate(-50%, -50%) scale(1); }
+  36%      { opacity: 0.65; transform: translate(-50%, -50%) scale(1.02); }
+  60%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(1); }
 }
 
 /* 反応のあとに出す作品紹介 */
