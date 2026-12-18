@@ -80,7 +80,23 @@ body.cover #frame {
   border-top-color: #111;
   border-bottom: 0;
 }
-#bubble[hidden], #hint[hidden], #promo[hidden], #loading[hidden], #debug[hidden] { display: none; }
+/* 画像の吹き出し(位置と幅は config.json の x / y / w。動画の枠に対する%) */
+#bubbleImg {
+  position: absolute;
+  left: 66%;
+  top: 6%;
+  width: 30%;
+  height: auto;
+  pointer-events: none;
+  transform-origin: 30% 90%;
+  animation: popImg 0.35s ease-out;
+}
+@keyframes popImg {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+#bubble[hidden], #bubbleImg[hidden], #hint[hidden], #promo[hidden], #loading[hidden], #debug[hidden] { display: none; }
 @keyframes pop {
   from { transform: translateY(8px) scale(0.96); opacity: 0; }
   to   { transform: none; opacity: 1; }

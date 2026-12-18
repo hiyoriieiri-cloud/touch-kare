@@ -19,7 +19,7 @@
     "wave": {
       "video": "videos/wave.mp4",
       "lines": [
-        { "text": "ん？ どうした", "start": 4.3, "end": 7.8 }
+        { "image": "serifu/n_doshita.png", "text": "ん？どした？", "start": 4.3, "end": 7.8, "x": 66, "y": 6, "w": 30 }
       ]
     }
   },

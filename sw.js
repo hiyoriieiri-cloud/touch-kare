@@ -20,10 +20,13 @@ self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })));
-    // config.json に書いてある動画も全部保存する
+    // config.json に書いてある動画とセリフ画像も全部保存する
     const config = await (await cache.match('config.json')).json();
     const videos = new Set([config.idle]);
-    for (const r of Object.values(config.reactions || {})) videos.add(r.video);
+    for (const r of Object.values(config.reactions || {})) {
+      videos.add(r.video);
+      for (const l of r.lines || []) if (l.image) videos.add(l.image);
+    }
     await cache.addAll([...videos].map((u) => new Request(u, { cache: 'reload' })));
     await self.skipWaiting();
   })());

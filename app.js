@@ -6,7 +6,7 @@
 
 const $ = (id) => document.getElementById(id);
 const els = {
-  stage: $('stage'), idle: $('idle'), react: $('react'), bubble: $('bubble'),
+  stage: $('stage'), idle: $('idle'), react: $('react'), bubble: $('bubble'), bubbleImg: $('bubbleImg'),
   hint: $('hint'), promo: $('promo'), loading: $('loading'), debug: $('debug'),
 };
 const params = new URLSearchParams(location.search);
@@ -42,7 +42,10 @@ async function start() {
 
   // 使う動画を全部メモリに読み込んでおく(切り替えが速く、ネットが切れても止まらない)
   const files = new Set([config.idle]);
-  for (const r of Object.values(config.reactions)) files.add(r.video);
+  for (const r of Object.values(config.reactions)) {
+    files.add(r.video);
+    for (const l of r.lines || []) if (l.image) files.add(l.image);
+  }
   let done = 0;
   await Promise.all([...files].map(async (f) => {
     urls[f] = await loadAsBlobUrl(f);
@@ -200,11 +203,25 @@ function updateBubble(r, t) {
 function showBubble(line) {
   shownLine = line;
   const b = els.bubble;
-  if (!line) { b.hidden = true; return; }
-  b.textContent = line.text;
-  b.style.left = (line.x ?? 5) + '%';
-  b.style.top = (line.y ?? 9) + '%';
-  b.hidden = false;
+  const img = els.bubbleImg;
+  b.hidden = true;
+  img.hidden = true;
+  if (!line) return;
+  if (line.image) {
+    // 画像の吹き出し
+    img.src = urls[line.image];
+    img.alt = line.text || '';
+    img.style.left = (line.x ?? 66) + '%';
+    img.style.top = (line.y ?? 6) + '%';
+    img.style.width = (line.w ?? 30) + '%';
+    img.hidden = false;
+  } else {
+    // 文字の吹き出し
+    b.textContent = line.text;
+    b.style.left = (line.x ?? 5) + '%';
+    b.style.top = (line.y ?? 9) + '%';
+    b.hidden = false;
+  }
 }
 
 function showHint(on) { els.hint.hidden = !on || !config.hint; }

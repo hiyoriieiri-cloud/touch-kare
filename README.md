@@ -7,6 +7,7 @@ iPad に置いて流す、触ると反応するキャラ映像。一度開けば
 |---|---|
 | `config.json` | **ここだけ触れば反応・セリフ・タイミングを変えられる** |
 | `videos/` | 動画と元絵(`idle.mp4` `wave.mp4` `still.png` など) |
+| `serifu/` | セリフ画像(透明PNG) |
 | `icons/` | ホーム画面のアイコン(`tools/make_icons.py` で still.png から作る) |
 | `index.html` `style.css` `app.js` | 画面と動き |
 | `sw.js` `manifest.webmanifest` | オフライン保存と「ホーム画面に追加」用 |
@@ -33,7 +34,9 @@ iPad に置いて流す、触ると反応するキャラ映像。一度開けば
       "video": "videos/wave.mp4",
       "lines": [
         // start〜end 秒のあいだ吹き出しを出す。x / y で吹き出しの左上の位置(動画の枠に対する%、省略時 5 / 9)
-        { "text": "ん？ どうした", "start": 4.3, "end": 7.8 }
+        { "text": "ん？ どうした", "start": 4.3, "end": 7.8 },
+        // 画像の吹き出しを使うとき(透明PNGを serifu/ に入れる)。x / y が左上の位置、w が幅(どれも枠に対する%)
+        { "image": "serifu/n_doshita.png", "text": "ん？どした？", "start": 4.3, "end": 7.8, "x": 66, "y": 6, "w": 30 }
       ]
     }
   },
