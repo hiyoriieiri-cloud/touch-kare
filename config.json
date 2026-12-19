@@ -8,6 +8,10 @@
   "idle": "videos/idle.mp4",
 
   "steps": ["wave"],
+
+  "areas": [
+    { "name": "メガネ", "x": 44, "y": 8, "w": 32, "h": 22, "steps": ["glasses"] }
+  ],
   "resetAfterSeconds": 30,
 
   "rare": {
@@ -16,6 +20,11 @@
   },
 
   "reactions": {
+    "glasses": {
+      "video": "videos/glasses.mp4",
+      "speed": 0.8,
+      "lines": []
+    },
     "wave": {
       "video": "videos/wave.mp4",
       "lines": [

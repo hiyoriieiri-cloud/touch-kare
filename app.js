@@ -16,7 +16,7 @@ const SOAK = Number(params.get('soak')) || 0; // ?soak=8 → 8秒ごとに自動
 let config = null;
 const urls = {};          // 動画ファイル名 → メモリ上の動画(blob URL)
 let busy = false;         // 反応中は true(タッチを無視)
-let tapCount = 0;         // 段階(何回目のタッチか)
+const tapCounts = {};     // 段階(場所ごとに何回目のタッチか)
 let lastTapAt = 0;
 let reactionTotal = 0;    // 起動してからの反応回数
 let currentSrc = '';
@@ -65,7 +65,7 @@ async function start() {
   showHint(true);
   bindInput();
   setInterval(watchdog, 3000);
-  if (DEBUG) { els.debug.hidden = false; setInterval(updateDebug, 1000); updateDebug(); }
+  if (DEBUG) { els.debug.hidden = false; setInterval(updateDebug, 1000); updateDebug(); showAreas(); }
   if (SOAK) setInterval(() => react(), SOAK * 1000);
 }
 
@@ -77,6 +77,7 @@ async function loadAsBlobUrl(file) {
 
 function checkConfig() {
   const ids = [...config.steps, ...((config.rare && config.rare.reactions) || [])];
+  for (const a of config.areas || []) ids.push(...(a.steps || []));
   for (const id of ids) {
     if (!config.reactions[id]) throw new Error(`config.json: 反応「${id}」が reactions にありません`);
   }
@@ -85,7 +86,7 @@ function checkConfig() {
 
 // ---------- 入力 ----------
 function bindInput() {
-  els.stage.addEventListener('pointerdown', (e) => { e.preventDefault(); react(); });
+  els.stage.addEventListener('pointerdown', (e) => { e.preventDefault(); react(areaAt(e.clientX, e.clientY)); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); react(); }
   });
@@ -116,27 +117,42 @@ async function requestWakeLock() {
 }
 
 // ---------- 反応 ----------
-function pickReaction() {
-  const now = Date.now();
-  if (config.resetAfterSeconds && now - lastTapAt > config.resetAfterSeconds * 1000) tapCount = 0;
-  lastTapAt = now;
-
-  const rare = config.rare || {};
-  if (rare.reactions && rare.reactions.length && Math.random() < (rare.chance || 0)) {
-    return rare.reactions[Math.floor(Math.random() * rare.reactions.length)];
-  }
-  const id = config.steps[Math.min(tapCount, config.steps.length - 1)];
-  tapCount++;
-  return id;
+// 触った場所が config.json の areas のどれに入っているか(動画の枠に対する%で判定)
+function areaAt(clientX, clientY) {
+  const box = document.getElementById('frame').getBoundingClientRect();
+  const x = (clientX - box.left) / box.width * 100;
+  const y = (clientY - box.top) / box.height * 100;
+  return (config.areas || []).find((a) => x >= a.x && x <= a.x + a.w && y >= a.y && y <= a.y + a.h) || null;
 }
 
-function react() {
+function pickReaction(area) {
+  const now = Date.now();
+  if (config.resetAfterSeconds && now - lastTapAt > config.resetAfterSeconds * 1000) {
+    for (const k of Object.keys(tapCounts)) delete tapCounts[k];
+  }
+  lastTapAt = now;
+
+  if (!area) {
+    // 場所の決まっていないところ:レア反応 → 通常の段階
+    const rare = config.rare || {};
+    if (rare.reactions && rare.reactions.length && Math.random() < (rare.chance || 0)) {
+      return rare.reactions[Math.floor(Math.random() * rare.reactions.length)];
+    }
+  }
+  const key = area ? area.name : '';
+  const steps = area ? area.steps : config.steps;
+  const n = tapCounts[key] || 0;
+  tapCounts[key] = n + 1;
+  return steps[Math.min(n, steps.length - 1)];
+}
+
+function react(area = null) {
   if (busy) return;
   requestWakeLock();
   if (!els.promo.hidden) hidePromo();
   busy = true;
 
-  const id = pickReaction();
+  const id = pickReaction(area);
   const r = config.reactions[id];
   const v = els.react;
   showHint(false);
@@ -144,6 +160,8 @@ function react() {
   // play() はタッチの処理の中ですぐ呼ぶ(将来、音を入れたときにも再生が許可されるように)
   if (currentSrc !== r.video) { v.src = urls[r.video]; currentSrc = r.video; }
   else { v.currentTime = 0; }
+  // 再生の速さ(1 = そのまま、0.8 = 少しゆっくり)
+  v.defaultPlaybackRate = v.playbackRate = r.speed || 1;
   const fade = config.fadeSeconds ?? 0.3;
   v.style.transition = 'none';
   v.style.opacity = '0';
@@ -183,7 +201,7 @@ function react() {
     v.style.transition = `opacity ${fade}s linear`;
     v.style.opacity = '1';
     // 再生が詰まって終わらない場合の保険(動画の長さ + 3秒)
-    const limit = ((isFinite(v.duration) ? v.duration : 15) + 3) * 1000;
+    const limit = ((isFinite(v.duration) ? v.duration : 15) / (r.speed || 1) + 3) * 1000;
     watchdogTimer = setTimeout(() => { logError('反応動画が終わらないので打ち切り'); finish(); }, limit);
     const tick = () => {
       if (finished) return;
@@ -294,10 +312,22 @@ async function updateDebug() {
   } else offlineStatus = '… 準備中(一度開き直すとOK)';
   els.debug.textContent = [
     `起動から ${hms}`,
-    `反応 ${reactionTotal} 回 / 段階 ${tapCount}`,
+    `反応 ${reactionTotal} 回 / 段階 ${Object.entries(tapCounts).map(([k, n]) => (k || 'ふつう') + ':' + n).join(' ') || '0'}`,
     `オフライン ${offlineStatus}`,
     `画面ロック防止 ${wakeLock ? '○' : '×'}`,
     SOAK ? `自動テスト ${SOAK}秒ごと` : '',
     ...errors.map((e) => '! ' + e),
   ].filter(Boolean).join('\n');
+}
+
+// ?debug のとき、触る場所の枠を赤い線で見せる
+function showAreas() {
+  const frame = document.getElementById('frame');
+  for (const a of config.areas || []) {
+    const d = document.createElement('div');
+    d.className = 'area-debug';
+    d.textContent = a.name;
+    Object.assign(d.style, { left: a.x + '%', top: a.y + '%', width: a.w + '%', height: a.h + '%' });
+    frame.appendChild(d);
+  }
 }
