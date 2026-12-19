@@ -33,7 +33,6 @@
     },
     "glasses": {
       "video": "videos/glasses.mp4",
-      "speed": 0.9,
       "lines": []
     },
     "wave": {
