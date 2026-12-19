@@ -146,14 +146,11 @@ function pickReaction(area) {
   return pickOne(steps[Math.min(n, steps.length - 1)]);
 }
 
-// ["peek1", "peek2"] のように [ ] で囲んだところは、その中からランダムに1つ選ぶ
-// 前回と同じものが続かないようにする
-let lastPicked = '';
+// ["peek1", "peek2"] のように [ ] で囲んだところは、その中から完全にランダムで1つ選ぶ
+// (同じものが続けて出ることもある)
 function pickOne(step) {
   if (!Array.isArray(step)) return step;
-  const choices = step.length > 1 ? step.filter((id) => id !== lastPicked) : step;
-  lastPicked = choices[Math.floor(Math.random() * choices.length)];
-  return lastPicked;
+  return step[Math.floor(Math.random() * step.length)];
 }
 
 function react(area = null) {
