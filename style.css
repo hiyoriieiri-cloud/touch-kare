@@ -96,6 +96,15 @@ body.cover #frame {
   to   { transform: none; opacity: 1; }
 }
 
+/* セリフがふわっと消える */
+#bubble.leaving, #bubbleImg.leaving {
+  animation: fadeOut 0.45s ease-in forwards;
+}
+@keyframes fadeOut {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translateY(-6px) scale(0.98); }
+}
+
 #bubble[hidden], #bubbleImg[hidden], #hint[hidden], #promo[hidden], #loading[hidden], #debug[hidden] { display: none; }
 @keyframes pop {
   from { transform: translateY(8px) scale(0.96); opacity: 0; }

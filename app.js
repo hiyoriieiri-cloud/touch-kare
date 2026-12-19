@@ -225,13 +225,24 @@ function updateBubble(r, t) {
   if (line !== shownLine) showBubble(line);
 }
 
+// セリフを消すときは、ふわっと消す(style.css の fadeOut と同じ長さ)
+const BUBBLE_FADE_MS = 450;
+let bubbleFadeTimer = 0;
+
 function showBubble(line) {
   shownLine = line;
   const b = els.bubble;
   const img = els.bubbleImg;
-  b.hidden = true;
-  img.hidden = true;
-  if (!line) return;
+  clearTimeout(bubbleFadeTimer);
+  if (!line) {
+    const shown = [b, img].filter((e) => !e.hidden);
+    for (const e of shown) e.classList.add('leaving');
+    bubbleFadeTimer = setTimeout(() => {
+      for (const e of shown) { e.hidden = true; e.classList.remove('leaving'); }
+    }, BUBBLE_FADE_MS);
+    return;
+  }
+  for (const e of [b, img]) { e.hidden = true; e.classList.remove('leaving'); }
   if (line.image) {
     // 画像の吹き出し
     img.src = urls[line.image];
