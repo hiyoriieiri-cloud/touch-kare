@@ -78,7 +78,7 @@ async function loadAsBlobUrl(file) {
 function checkConfig() {
   const ids = [...config.steps, ...((config.rare && config.rare.reactions) || [])];
   for (const a of config.areas || []) ids.push(...(a.steps || []));
-  for (const id of ids) {
+  for (const id of ids.flat()) {
     if (!config.reactions[id]) throw new Error(`config.json: 反応「${id}」が reactions にありません`);
   }
   if (!config.steps.length) throw new Error('config.json: steps が空です');
@@ -143,7 +143,17 @@ function pickReaction(area) {
   const steps = area ? area.steps : config.steps;
   const n = tapCounts[key] || 0;
   tapCounts[key] = n + 1;
-  return steps[Math.min(n, steps.length - 1)];
+  return pickOne(steps[Math.min(n, steps.length - 1)]);
+}
+
+// ["peek1", "peek2"] のように [ ] で囲んだところは、その中からランダムに1つ選ぶ
+// 前回と同じものが続かないようにする
+let lastPicked = '';
+function pickOne(step) {
+  if (!Array.isArray(step)) return step;
+  const choices = step.length > 1 ? step.filter((id) => id !== lastPicked) : step;
+  lastPicked = choices[Math.floor(Math.random() * choices.length)];
+  return lastPicked;
 }
 
 function react(area = null) {
