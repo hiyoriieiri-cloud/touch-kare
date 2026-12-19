@@ -24,7 +24,7 @@
   "reactions": {
     "kabedon": {
       "video": "videos/kabedon.mp4",
-      "speed": 0.8,
+      "speed": 0.7,
       "lines": []
     },
     "peek3": {
