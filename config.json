@@ -11,7 +11,7 @@
 
   "areas": [
     { "name": "メガネ", "x": 44, "y": 8, "w": 32, "h": 22, "steps": ["glasses"] },
-    { "name": "手", "x": 0, "y": 78, "w": 62, "h": 22, "steps": [["peek1", "peek2"]] }
+    { "name": "手", "x": 0, "y": 78, "w": 62, "h": 22, "steps": ["peek3"] }
   ],
   "resetAfterSeconds": 30,
 
@@ -21,13 +21,8 @@
   },
 
   "reactions": {
-    "peek1": {
-      "video": "videos/peek1.mp4",
-      "lines": []
-    },
-    "peek2": {
-      "video": "videos/peek2.mp4",
-      "speed": 0.65,
+    "peek3": {
+      "video": "videos/peek3.mp4",
       "lines": []
     },
     "glasses": {
