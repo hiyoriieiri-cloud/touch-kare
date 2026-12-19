@@ -12,8 +12,7 @@
   "areas": [
     { "name": "メガネ", "x": 44, "y": 8, "w": 32, "h": 22, "steps": ["glasses"] },
     { "name": "手", "x": 0, "y": 78, "w": 62, "h": 22, "steps": ["peek3"] },
-    { "name": "胸元", "x": 30, "y": 46, "w": 22, "h": 13, "steps": ["kabedon"] },
-    { "name": "胸元", "x": 8, "y": 58, "w": 28, "h": 20, "steps": ["kabedon"] }
+    { "name": "胸元", "x": 25, "y": 46, "w": 27, "h": 17, "steps": ["kabedon"] }
   ],
   "resetAfterSeconds": 30,
 
