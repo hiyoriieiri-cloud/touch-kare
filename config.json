@@ -2,7 +2,7 @@
   "background": "#ffe806",
   "fit": "contain",
   "hint": "TOUCH!",
-  "hintY": 66,
+  "hintY": 72,
   "fadeSeconds": 0.3,
 
   "idle": "videos/idle.mp4",
@@ -11,7 +11,8 @@
 
   "areas": [
     { "name": "メガネ", "x": 44, "y": 8, "w": 32, "h": 22, "steps": ["glasses"] },
-    { "name": "手", "x": 0, "y": 78, "w": 62, "h": 22, "steps": ["peek3"] }
+    { "name": "手", "x": 0, "y": 78, "w": 62, "h": 22, "steps": ["peek3"] },
+    { "name": "胸元", "x": 30, "y": 46, "w": 22, "h": 13, "steps": ["kabedon"] }
   ],
   "resetAfterSeconds": 30,
 
@@ -21,6 +22,10 @@
   },
 
   "reactions": {
+    "kabedon": {
+      "video": "videos/kabedon.mp4",
+      "lines": []
+    },
     "peek3": {
       "video": "videos/peek3.mp4",
       "lines": []
