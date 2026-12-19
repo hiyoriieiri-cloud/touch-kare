@@ -37,7 +37,7 @@
     "wave": {
       "video": "videos/wave.mp4",
       "lines": [
-        { "image": "serifu/n.png", "text": "ん？", "start": 1.9, "end": 3.5, "x": 4, "y": 4, "w": 26 },
+        { "image": "serifu/n.png", "text": "ん？", "start": 1.9, "end": 3.1, "x": 4, "y": 4, "w": 26 },
         { "image": "serifu/doushita.png", "text": "どうした？", "start": 4.9, "end": 6.6, "x": 66, "y": 6, "w": 30 }
       ]
     }
